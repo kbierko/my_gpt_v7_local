@@ -23,9 +23,9 @@ env = dotenv_values(".env")
 openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 
 
-#
+# =============
 # CHATBOT
-#
+# =============
 def get_chatbot_reply(user_prompt, memory):
     # dodaj system message
     messages=[
@@ -64,9 +64,9 @@ def get_chatbot_reply(user_prompt, memory):
         "usage": usage,
     }
 
-#
+# ========================================
 # CONVERSATION HISTORY AND DATABASE
-#
+# ========================================
 DEFAULT_PERSONALITY = """
 Jesteś pomocnikiem, który odpowiada na wszystkie pytania użytkownika.
 Odpowiadaj na pytania w sposób zwięzły i zrozumiały
@@ -109,7 +109,7 @@ def load_current_conversation():
             }))
     
     else:
-        #sprawdzamy, która konwersacja jest aktualna
+        # sprawdzamy, która konwersacja jest aktualna
         with open(DB_PATH / "current.json", "r") as f:
             data = json.loads(f.read())
             conversation_id = data["current_conversation_id"]
@@ -183,7 +183,7 @@ def create_new_conversation():
         "messages": [],
     }
 
-    #tworzymy nową konwersację
+    # tworzymy nową konwersację
     with open(DB_CONVERSATIONS_PATH / f"{conversation_id}.json", "w") as f:
         f.write(json.dumps(conversation))
     # która od razu staje się aktualną konwersacją
@@ -222,9 +222,9 @@ def list_conversations():
     return conversations
 
 
-#
+# =================
 # MAIN PROGRAM
-#
+# =================
 load_current_conversation()
 
 st.title(":classical_building: MyGPT")
